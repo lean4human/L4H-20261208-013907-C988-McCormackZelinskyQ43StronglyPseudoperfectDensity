@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-013907-C988-McCormackZelinskyQ43StronglyPseudoperfectDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, write $D(n)$ for its positive divisors. Following McCormack and Zelinsky, call $n$ strongly pseudoperfect if both conditions hold.\n\n1. There is a subset $T$ of the positive proper divisors of $n$ with $\\sum_{d\\in T}d=n$.\n2. There is a subset $S\\subseteq D(n)$ with $\\sum_{d\\in S}d=2n$ such that for every $d\\in D(n)$, $d\\in S$ if and only if $n/d\\in S$. Membership of $1$ and $n$ in $S$ is optional.\n\nLet $SP$ consist of all such positive integers, and set $SP(X)=\\#\\{n\\in SP:1\\le n\\le X\\}$. Does there exist a real $\\delta>0$ such that $\\lim_{X\\to\\infty, X\\in\\mathbb N}SP(X)/X=\\delta$?",
+          "title": "Do strongly pseudoperfect integers have positive natural density?",
+          "value": "The question asks whether complement symmetry in a pseudoperfect representation leaves a class of positive natural density. The authors contrast the positive density of pseudoperfect integers with the zero density of perfect integers."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $D(n)$ 为其正约数集合。按 McCormack 与 Zelinsky 的定义，满足以下两个条件的 $n$ 称为强伪完全整数。\n\n1. 存在 $n$ 的正真约数子集 $T$，使 $\\sum_{d\\in T}d=n$。\n2. 存在子集 $S\\subseteq D(n)$，使 $\\sum_{d\\in S}d=2n$，且对每个 $d\\in D(n)$，有 $d\\in S$ 当且仅当 $n/d\\in S$。允许 $1$ 和 $n$ 属于 $S$，也允许两者都缺席。\n\n设 $SP$ 为全体强伪完全正整数的集合，令 $SP(X)=\\#\\{n\\in SP:1\\le n\\le X\\}$。是否存在实数 $\\delta>0$，使得 $\\lim_{X\\to\\infty, X\\in\\mathbb N}SP(X)/X=\\delta$？",
+          "title": "强伪完全整数是否具有正自然密度？",
+          "value": "本题问加入互补约数条件后，所得整数集合是否仍有正自然密度。原文将伪完全整数的正密度与完全整数的零密度作比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4, §4, p. 18, Question 43. In arXiv:2312.11661v1 it is Question 44.",
+        "path": "README.md",
+        "prior_credit": "Tim McCormack and Joshua Zelinsky asked the question in 2023 (v1, Question 44, renumbered 43 in v4). Proposition 37 of v4 and Proposition 4 of Wang–Zelinsky exclude prime extensions beyond the divisor sum. Wang–Zelinsky Question 22 asks about positive density for the class defined by the complementary divisor sum alone. Wenlin Zhang (AlyciaBHZ) is the author of trureturing PR #31695, which supplies the Lean zero-density theorem for that larger class. The count for the v4 definition is bounded by its count at every cutoff, so it also tends to zero after division by the cutoff.",
+        "revision": "e59730d3f2a1adca0a9ed29759ef11dd0f8374c5",
+        "sha256": "3d5874dcdf37f207ae3997acf7153bdcf6a5087a966fa1035f5ce21885ac5eee"
+      },
+      "state": "preparing",
+      "target_digest": "412e39baaca458009ceeb09f2ef365a46bcf2b066f76b547568e7126275d93f2"
+    }
+  }
 }
