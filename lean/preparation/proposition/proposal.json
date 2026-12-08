@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There is a subset $T$ of the positive proper divisors of $n$ with $\\sum_{d\\in T}d=n$.",
+      "id": "positive-proper-divisor-sum",
+      "lean_fragment": "0 < n ∧\n    (∃ T : Finset ℕ, T ⊆ n.properDivisors ∧ ∑ d ∈ T, d = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a subset $S\\subseteq D(n)$ with $\\sum_{d\\in S}d=2n$ such that for every $d\\in D(n)$, $d\\in S$ if and only if $n/d\\in S$. Membership of $1$ and $n$ in $S$ is optional.",
+      "id": "complementary-divisor-sum",
+      "lean_fragment": "∃ S : Finset ℕ, S ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S ↔ n / d ∈ S) ∧ ∑ d ∈ S, d = 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $SP$ consist of all such positive integers, and set $SP(X)=\\#\\{n\\in SP:1\\le n\\le X\\}$.",
+      "id": "count-all-positive-integers",
+      "lean_fragment": "((Finset.Icc 1 X).filter q43StronglyPseudoperfect).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real $\\delta>0$ such that $\\lim_{X\\to\\infty, X\\in\\mathbb N}SP(X)/X=\\delta$?",
+      "id": "strictly-positive-natural-density",
+      "lean_fragment": "∃ δ : ℝ, 0 < δ ∧ Tendsto (fun X : ℕ => (q43Count X : ℝ) / X) atTop (𝓝 δ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e59730d3f2a1adca0a9ed29759ef11dd0f8374c5",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition expresses the exact positive-density question. The pinned upstream zero-density theorem for the larger class yields a disproof by a pointwise count inequality, squeeze and uniqueness of limits.",
+      "credit": "Tim McCormack and Joshua Zelinsky, arXiv:2312.11661v1 (2023), §4 Q44, renumbered Q43 in v4 (14 September 2026), p. 18. Definitions of S0 and S1 are on p. 5, strong symmetry on p. 15, and optional membership of n on p. 18. Wang–Zelinsky v3 §4 Q22 concerns the broader definition in its abstract and §1 explicitly discusses the uncertain implication to ordinary pseudoperfection when n is omitted. Proposition 4 gives the prime-extension exclusion also found in v4 Proposition 37. Wenlin Zhang (AlyciaBHZ), merged PR #31695, supplies the pinned zero-density theorem. No claim about Euler-relative density Q44 is used.",
+      "motivation": "The question asks whether complement symmetry in a pseudoperfect representation leaves a class of positive natural density. The authors contrast the positive density of pseudoperfect integers with the zero density of perfect integers.",
+      "statement": "For a positive integer $n$, write $D(n)$ for its positive divisors. Following McCormack and Zelinsky, call $n$ strongly pseudoperfect if both conditions hold.\n\n1. There is a subset $T$ of the positive proper divisors of $n$ with $\\sum_{d\\in T}d=n$.\n2. There is a subset $S\\subseteq D(n)$ with $\\sum_{d\\in S}d=2n$ such that for every $d\\in D(n)$, $d\\in S$ if and only if $n/d\\in S$. Membership of $1$ and $n$ in $S$ is optional.\n\nLet $SP$ consist of all such positive integers, and set $SP(X)=\\#\\{n\\in SP:1\\le n\\le X\\}$. Does there exist a real $\\delta>0$ such that $\\lim_{X\\to\\infty, X\\in\\mathbb N}SP(X)/X=\\delta$?",
+      "title": "Do strongly pseudoperfect integers have positive natural density?"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画严格正自然密度。对每个截点，冻结计数不超过上游计数，由非负性、夹逼及极限唯一性得出否证。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 在 2023 年 v1 第 44 题提出本题，v4 改为第 43 题。Wang 与 Zelinsky v3 第 22 题采用仅要求互补约数和的更宽定义。Wenlin Zhang（AlyciaBHZ）在 trureturing PR #31695 给出这一更宽集合的零密度 Lean 定理。",
+      "motivation": "本题问加入互补约数条件后，所得整数集合是否仍有正自然密度。原文将伪完全整数的正密度与完全整数的零密度作比较。",
+      "statement": "对正整数 $n$，记 $D(n)$ 为其正约数集合。按 McCormack 与 Zelinsky 的定义，满足以下两个条件的 $n$ 称为强伪完全整数。\n\n1. 存在 $n$ 的正真约数子集 $T$，使 $\\sum_{d\\in T}d=n$。\n2. 存在子集 $S\\subseteq D(n)$，使 $\\sum_{d\\in S}d=2n$，且对每个 $d\\in D(n)$，有 $d\\in S$ 当且仅当 $n/d\\in S$。允许 $1$ 和 $n$ 属于 $S$，也允许两者都缺席。\n\n设 $SP$ 为全体强伪完全正整数的集合，令 $SP(X)=\\#\\{n\\in SP:1\\le n\\le X\\}$。是否存在实数 $\\delta>0$，使得 $\\lim_{X\\to\\infty, X\\in\\mathbb N}SP(X)/X=\\delta$？",
+      "title": "强伪完全整数是否具有正自然密度？"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-013907-C988-McCormackZelinskyQ43StronglyPseudoperfectDensity",
+  "review_scope": {
+    "boundary_cases": "At n=0 the positivity requirement excludes zero even though totalized natural division exists. At n=1 the proper-divisor sum cannot equal one. Divisors of positive n are positive, so natural division by a divisor equals its exact complementary divisor. Finset.Icc 1 X is empty at X=0; real totalized division there has no effect on an atTop limit. Square divisors fixed by the involution are allowed.",
+    "correspondence": {
+      "conclusion": "Question 43 asks whether the natural density is strictly positive. The exact proposition is existence of δ : ℝ with 0 < δ and convergence of the real quotient to δ at atTop. A density that exists and equals zero refutes it; the target asserts existence of the limit as well as positivity.",
+      "correspondence": "The English and Chinese frozen readings both include ordinary pseudoperfection as well as the complementary divisor-sum witness. Their positive-integer objects, finite subsets, universal iff, equalities, optional membership and strict positive real limit match the Lean definitions clause by clause. The counted predicate is evaluated on the inclusive Icc 1 X, the card is cast to ℝ, and natural cutoffs are cofinal with real cutoffs.",
+      "definitions": "A positive n has a finite subset T of its positive proper divisors summing to n and a finite subset S of all positive divisors summing to 2n closed under the involution d ↦ n/d. Nat.properDivisors and Nat.divisors encode the corresponding sets, Finset ensures distinct divisors, and the membership iff is imposed on every divisor.",
+      "hypotheses": "Only positivity of n and the two defining witness conditions are required. T and S are separately existentially quantified. The source permits 1 and n to be absent together from S. There is no parity, Euler-form, primality, coprimality or other restriction on the integers counted.",
+      "reviewer": "site-review-vdGJt2knkRFqG3b-Gz_DR54mGSnoRRV4AENIsY0SOzk",
+      "scope": "Tim McCormack and Joshua Zelinsky, arXiv:2312.11661v1 (2023), §4 Q44, renumbered Q43 in v4 (14 September 2026), p. 18. Definitions of S0 and S1 are on p. 5, strong symmetry on p. 15, and optional membership of n on p. 18. Wang–Zelinsky v3 §4 Q22 concerns the broader definition in its abstract and §1 explicitly discusses the uncertain implication to ordinary pseudoperfection when n is omitted. Proposition 4 gives the prime-extension exclusion also found in v4 Proposition 37. Wenlin Zhang (AlyciaBHZ), merged PR #31695, supplies the pinned zero-density theorem. No claim about Euler-relative density Q44 is used.",
+      "source_statement": "The immutable README.md reproduces §4 Question 43 of arXiv:2312.11661v4, printed p. 18, with the defining clauses of pp. 5, 15 and 18 made explicit. The original question is “Does SP have positive natural density?”"
+    },
+    "dependencies": "The target imports Mathlib and uses finite divisor sets, Finset.card, casts into ℝ and Filter.Tendsto. It contains no assumed density estimate. At trureturing 5946c2135a8058501e3e5253290a7f766ae1443c, StrongPseudoperfectDensity.result proves the zero limit for the broader complementary-sum predicate. For every X the frozen count is at most spCount X by inclusion, and normalized counts are nonnegative and ordered, so squeeze and uniqueness of limits give the negation.",
+    "domains": "The counting domain is all natural n with 1 ≤ n ≤ X; X is a natural cutoff tending to infinity. The density is a real number δ with δ > 0.",
+    "nonvacuity": "For n=6, T={1,2,3} and S={1,2,3,6} witness the predicate. Both finite sets are legitimate, and the positive cutoff filtration includes 6 at X=6. A real cutoff x and its natural floor yield the same numerator; floor(x)/x tends to 1, so the usual real-cutoff density is equivalent.",
+    "preparer": "site-publication-e59730d3f2a1adca0a9ed29759ef11dd0f8374c5",
+    "reviewer": "site-review-vdGJt2knkRFqG3b-Gz_DR54mGSnoRRV4AENIsY0SOzk",
+    "source_sha256": "3d5874dcdf37f207ae3997acf7153bdcf6a5087a966fa1035f5ce21885ac5eee",
+    "target_digest": "412e39baaca458009ceeb09f2ef365a46bcf2b066f76b547568e7126275d93f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4, §4, p. 18, Question 43. In arXiv:2312.11661v1 it is Question 44.",
+    "path": "README.md",
+    "prior_credit": "Tim McCormack and Joshua Zelinsky asked the question in 2023 (v1, Question 44, renumbered 43 in v4). Proposition 37 of v4 and Proposition 4 of Wang–Zelinsky exclude prime extensions beyond the divisor sum. Wang–Zelinsky Question 22 asks about positive density for the class defined by the complementary divisor sum alone. Wenlin Zhang (AlyciaBHZ) is the author of trureturing PR #31695, which supplies the Lean zero-density theorem for that larger class. The count for the v4 definition is bounded by its count at every cutoff, so it also tends to zero after division by the cutoff.",
+    "revision": "e59730d3f2a1adca0a9ed29759ef11dd0f8374c5",
+    "sha256": "3d5874dcdf37f207ae3997acf7153bdcf6a5087a966fa1035f5ce21885ac5eee"
+  },
+  "source_digest": "3d5874dcdf37f207ae3997acf7153bdcf6a5087a966fa1035f5ce21885ac5eee",
+  "sources": {
+    "README.md": {
+      "sha256": "3d5874dcdf37f207ae3997acf7153bdcf6a5087a966fa1035f5ce21885ac5eee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\ndef q43StronglyPseudoperfect (n : ℕ) : Prop :=\n  0 < n ∧\n    (∃ T : Finset ℕ, T ⊆ n.properDivisors ∧ ∑ d ∈ T, d = n) ∧\n    ∃ S : Finset ℕ, S ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S ↔ n / d ∈ S) ∧ ∑ d ∈ S, d = 2 * n\n\nnoncomputable def q43Count (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter q43StronglyPseudoperfect).card\n\ndef wishpool_target_prop : Prop :=\n  ∃ δ : ℝ, 0 < δ ∧ Tendsto (fun X : ℕ => (q43Count X : ℝ) / X) atTop (𝓝 δ)\n",
+    "state": "preparing",
+    "target_digest": "412e39baaca458009ceeb09f2ef365a46bcf2b066f76b547568e7126275d93f2"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "本题问加入互补约数条件后，所得整数集合是否仍有正自然密度。原文将伪完全整数的正密度与完全整数的零密度作比较。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the positivity requirement excludes zero even though totalized natural division exists. At n=1 the proper-divisor sum cannot equal one. Divisors of positive n are positive, so natural division by a divisor equals its exact complementary divisor. Finset.Icc 1 X is empty at X=0; real totalized division there has no effect on an atTop limit. Square divisors fixed by the involution are allowed.",
+        "correspondence": {
+          "conclusion": "Question 43 asks whether the natural density is strictly positive. The exact proposition is existence of δ : ℝ with 0 < δ and convergence of the real quotient to δ at atTop. A density that exists and equals zero refutes it; the target asserts existence of the limit as well as positivity.",
+          "correspondence": "The English and Chinese frozen readings both include ordinary pseudoperfection as well as the complementary divisor-sum witness. Their positive-integer objects, finite subsets, universal iff, equalities, optional membership and strict positive real limit match the Lean definitions clause by clause. The counted predicate is evaluated on the inclusive Icc 1 X, the card is cast to ℝ, and natural cutoffs are cofinal with real cutoffs.",
+          "definitions": "A positive n has a finite subset T of its positive proper divisors summing to n and a finite subset S of all positive divisors summing to 2n closed under the involution d ↦ n/d. Nat.properDivisors and Nat.divisors encode the corresponding sets, Finset ensures distinct divisors, and the membership iff is imposed on every divisor.",
+          "hypotheses": "Only positivity of n and the two defining witness conditions are required. T and S are separately existentially quantified. The source permits 1 and n to be absent together from S. There is no parity, Euler-form, primality, coprimality or other restriction on the integers counted.",
+          "reviewer": "site-review-vdGJt2knkRFqG3b-Gz_DR54mGSnoRRV4AENIsY0SOzk",
+          "scope": "Tim McCormack and Joshua Zelinsky, arXiv:2312.11661v1 (2023), §4 Q44, renumbered Q43 in v4 (14 September 2026), p. 18. Definitions of S0 and S1 are on p. 5, strong symmetry on p. 15, and optional membership of n on p. 18. Wang–Zelinsky v3 §4 Q22 concerns the broader definition in its abstract and §1 explicitly discusses the uncertain implication to ordinary pseudoperfection when n is omitted. Proposition 4 gives the prime-extension exclusion also found in v4 Proposition 37. Wenlin Zhang (AlyciaBHZ), merged PR #31695, supplies the pinned zero-density theorem. No claim about Euler-relative density Q44 is used.",
+          "source_statement": "The immutable README.md reproduces §4 Question 43 of arXiv:2312.11661v4, printed p. 18, with the defining clauses of pp. 5, 15 and 18 made explicit. The original question is “Does SP have positive natural density?”"
+        },
+        "dependencies": "The target imports Mathlib and uses finite divisor sets, Finset.card, casts into ℝ and Filter.Tendsto. It contains no assumed density estimate. At trureturing 5946c2135a8058501e3e5253290a7f766ae1443c, StrongPseudoperfectDensity.result proves the zero limit for the broader complementary-sum predicate. For every X the frozen count is at most spCount X by inclusion, and normalized counts are nonnegative and ordered, so squeeze and uniqueness of limits give the negation.",
+        "domains": "The counting domain is all natural n with 1 ≤ n ≤ X; X is a natural cutoff tending to infinity. The density is a real number δ with δ > 0.",
+        "evidence": {
+          "audit_sha256": "fbfd45c2d7b88f5f29cd92aeab2f28c9cf308ab10b1b85adbd2acc2d05d4b62f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0fccd1bbbc4ae3e856d11ea517c321243db800f4f76a485f1cdd2bbb1a413db2"
+        },
+        "nonvacuity": "For n=6, T={1,2,3} and S={1,2,3,6} witness the predicate. Both finite sets are legitimate, and the positive cutoff filtration includes 6 at X=6. A real cutoff x and its natural floor yield the same numerator; floor(x)/x tends to 1, so the usual real-cutoff density is equivalent.",
+        "preparer": "site-publication-e59730d3f2a1adca0a9ed29759ef11dd0f8374c5",
+        "reviewer": "site-review-vdGJt2knkRFqG3b-Gz_DR54mGSnoRRV4AENIsY0SOzk",
+        "source_sha256": "3d5874dcdf37f207ae3997acf7153bdcf6a5087a966fa1035f5ce21885ac5eee",
+        "target_digest": "412e39baaca458009ceeb09f2ef365a46bcf2b066f76b547568e7126275d93f2"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "e59730d3f2a1adca0a9ed29759ef11dd0f8374c5",
         "sha256": "3d5874dcdf37f207ae3997acf7153bdcf6a5087a966fa1035f5ce21885ac5eee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "412e39baaca458009ceeb09f2ef365a46bcf2b066f76b547568e7126275d93f2"
     }
   }
